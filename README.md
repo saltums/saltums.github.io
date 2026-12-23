@@ -12,7 +12,7 @@
 |---|---|
 | `id` | URLに使う英数字。`https://saltums.github.io/w/<id>/` が貼る用のURL |
 | `show` | `false` にすると出ない |
-| `kind` | `walk`（歩く3D。横長の絵が全面に出る）か `read`（読むARCHIVE。縦長の表紙が出る） |
+| `kind` | `walk`（歩く3D。横長の絵が全面に出る）、`photo`（横長の写真が全面に出る）、 `read`（読むARCHIVE。縦長の表紙が出る） |
 | `video` | 絵の上に流す無音の短い動画（なくてもよい）。動きを減らす設定・通信を節約する設定の人には出ない |
 | `official` | `false` なら非公式の作品 |
 | `ground` / `ink` / `button` / `buttonInk` | 背景・文字・ボタン・ボタンの文字の色 |
