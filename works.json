@@ -1,27 +1,5 @@
 {
-  "me": {
-    "name": "しゅが",
-    "x": "https://x.com/sugarsaltmoon",
-    "xName": "@sugarsaltmoon",
-    "about": [
-      {
-        "k": "名前",
-        "v": "しゅが"
-      },
-      {
-        "k": "音楽",
-        "v": "檸檬をかじる彼女のボーカルとギター。いまは El_Cydre をやっている。"
-      },
-      {
-        "k": "作っているもの",
-        "v": "なくなったライブハウスと、終わったバンドを、もう一度たずねられる場所。"
-      },
-      {
-        "k": "作り方",
-        "v": "取材、資料集め、設計、見た目の判断は自分。コードはAI（Claude）と一緒に書いている。"
-      }
-    ]
-  },
+  "name": "しゅが",
   "works": [
     {
       "id": "apollo",
@@ -39,21 +17,7 @@
       "ink": "#ffffff",
       "button": "#e3262e",
       "buttonInk": "#ffffff",
-      "url": "https://saltums.github.io/live-archive/apollo/?from=works",
-      "about": [
-        {
-          "k": "もとにしたもの",
-          "v": "店内の3Dスキャン、閉店間際の写真と動画、来場者の記録。細かい内装は推測。"
-        },
-        {
-          "k": "できること",
-          "v": "地上から階段を降りて、楽屋まで歩く。受付の本からARCHIVEを開き、公演や出演者を探す。選んだ夜の会場に入ると、楽屋にその夜の出演者がいる。"
-        },
-        {
-          "k": "つくり",
-          "v": "ブラウザだけで動く3D（three.js）。スマホでも歩ける。"
-        }
-      ]
+      "url": "https://saltums.github.io/live-archive/apollo/?from=works"
     },
     {
       "id": "sixdog",
@@ -71,21 +35,7 @@
       "ink": "#ffffff",
       "button": "#35c4c0",
       "buttonInk": "#0b0b0c",
-      "url": "https://saltums.github.io/six-dog/real/?from=works",
-      "about": [
-        {
-          "k": "もとにしたもの",
-          "v": "寸法入りの会場見取り図、機材リスト、残っていた写真。公演の記録は、旧公式サイトの保存版（Wayback Machine）や当時の投稿から集めた。"
-        },
-        {
-          "k": "できること",
-          "v": "地上から階段を降りて、楽屋まで歩く。受付の本からARCHIVEを開き、公演や出演者を探す。見た人が動画や思い出を足せる。流れる曲は Aireal tram。"
-        },
-        {
-          "k": "つくり",
-          "v": "ブラウザだけで動く3D（three.js）。スマホでも歩ける。"
-        }
-      ]
+      "url": "https://saltums.github.io/six-dog/real/?from=works"
     },
     {
       "id": "lemokano",
@@ -102,21 +52,7 @@
       "ink": "#0b0b0c",
       "button": "#0b0b0c",
       "buttonInk": "#ffffff",
-      "url": "https://saltums.github.io/live-archive/artists/lemokano/?from=works",
-      "about": [
-        {
-          "k": "もとにしたもの",
-          "v": "手元の資料と音源、当時のXの投稿とブログ。"
-        },
-        {
-          "k": "できること",
-          "v": "年表、曲、音源、ライブを行き来する。曲を聴く。ライブ映像を見る。"
-        },
-        {
-          "k": "つくり",
-          "v": "1ページで完結するサイト。無料の置き場だけで残せる形にした。"
-        }
-      ]
+      "url": "https://saltums.github.io/live-archive/artists/lemokano/?from=works"
     },
     {
       "id": "coast",
@@ -133,21 +69,7 @@
       "ink": "#ffffff",
       "button": "#ffffff",
       "buttonInk": "#0b0b0c",
-      "url": "https://claude.ai/artifact/4Hmtqvc49kyKenjKVkeXdo#from-works",
-      "about": [
-        {
-          "k": "もとにしたもの",
-          "v": "バンドの公開ポスト。"
-        },
-        {
-          "k": "できること",
-          "v": "ライブと曲を調べる。サイトの時代を切り替える。マスコットのコーストくんと遊ぶ。"
-        },
-        {
-          "k": "つくり",
-          "v": "ファンが作った非公式のサイト。"
-        }
-      ]
+      "url": "https://claude.ai/artifact/4Hmtqvc49kyKenjKVkeXdo#from-works"
     }
   ]
 }

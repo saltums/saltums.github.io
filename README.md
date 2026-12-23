@@ -18,6 +18,4 @@
 | `ground` / `ink` / `button` / `buttonInk` | 背景・文字・ボタン・ボタンの文字の色 |
 | `url` | 作品のURL。GitHubの作品は末尾に `?from=works` を付けると、戻るボタンがここへ戻る |
 
-「作った人」の文は `works.json` の `me`。
-
 手元で見るときは `python -m http.server` で開く（ファイルを直接開くと works.json を読めない）。
