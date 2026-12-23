@@ -1,0 +1,153 @@
+{
+  "me": {
+    "name": "しゅが",
+    "x": "https://x.com/sugarsaltmoon",
+    "xName": "@sugarsaltmoon",
+    "about": [
+      {
+        "k": "名前",
+        "v": "しゅが"
+      },
+      {
+        "k": "音楽",
+        "v": "檸檬をかじる彼女のボーカルとギター。いまは El_Cydre をやっている。"
+      },
+      {
+        "k": "作っているもの",
+        "v": "なくなったライブハウスと、終わったバンドを、もう一度たずねられる場所。"
+      },
+      {
+        "k": "作り方",
+        "v": "取材、資料集め、設計、見た目の判断は自分。コードはAI（Claude）と一緒に書いている。"
+      }
+    ]
+  },
+  "works": [
+    {
+      "id": "apollo",
+      "show": true,
+      "kind": "walk",
+      "official": true,
+      "name": "APOLLO BASE",
+      "meta": "歩ける3Dと公演の記録　名古屋・新栄　2000–2022",
+      "line": "閉店したライブハウスを、店内の3Dスキャンの寸法から組み直した。受付の本を押すと、約22年分の公演の記録が開く。",
+      "img": "img/apollo.jpg",
+      "video": "img/apollo.mp4",
+      "thumb": "img/apollo-s.jpg",
+      "alt": "赤い看板が光る APOLLO BASE の地上の入口",
+      "ground": "#0b0b0c",
+      "ink": "#ffffff",
+      "button": "#e3262e",
+      "buttonInk": "#ffffff",
+      "url": "https://saltums.github.io/live-archive/apollo/?from=works",
+      "about": [
+        {
+          "k": "もとにしたもの",
+          "v": "店内の3Dスキャン、閉店間際の写真と動画、来場者の記録。細かい内装は推測。"
+        },
+        {
+          "k": "できること",
+          "v": "地上から階段を降りて、楽屋まで歩く。受付の本からARCHIVEを開き、公演や出演者を探す。選んだ夜の会場に入ると、楽屋にその夜の出演者がいる。"
+        },
+        {
+          "k": "つくり",
+          "v": "ブラウザだけで動く3D（three.js）。スマホでも歩ける。"
+        }
+      ]
+    },
+    {
+      "id": "sixdog",
+      "show": true,
+      "kind": "walk",
+      "official": true,
+      "name": "SiX-DOG",
+      "meta": "歩ける3Dと公演の記録　名古屋・新栄　2005–2019",
+      "line": "バンドの写真が並ぶ赤い階段を降りて、楽屋まで歩ける。受付の本を押すと、約13年分の公演の記録が開く。",
+      "img": "img/sixdog.jpg",
+      "video": "img/sixdog.mp4",
+      "thumb": "img/sixdog-s.jpg",
+      "alt": "照明が当たる SiX-DOG のステージ",
+      "ground": "#0b0b0c",
+      "ink": "#ffffff",
+      "button": "#35c4c0",
+      "buttonInk": "#0b0b0c",
+      "url": "https://saltums.github.io/six-dog/real/?from=works",
+      "about": [
+        {
+          "k": "もとにしたもの",
+          "v": "寸法入りの会場見取り図、機材リスト、残っていた写真。公演の記録は、旧公式サイトの保存版（Wayback Machine）や当時の投稿から集めた。"
+        },
+        {
+          "k": "できること",
+          "v": "地上から階段を降りて、楽屋まで歩く。受付の本からARCHIVEを開き、公演や出演者を探す。見た人が動画や思い出を足せる。流れる曲は Aireal tram。"
+        },
+        {
+          "k": "つくり",
+          "v": "ブラウザだけで動く3D（three.js）。スマホでも歩ける。"
+        }
+      ]
+    },
+    {
+      "id": "lemokano",
+      "show": true,
+      "kind": "read",
+      "official": true,
+      "name": "檸檬をかじる彼女",
+      "meta": "バンドの記録　2014–2020",
+      "line": "自分がやっていたバンドの全部。ライブ34本、オリジナル13曲、音源9作を、曲を聴きながらたどれる。",
+      "img": "img/lemokano.jpg",
+      "thumb": "img/lemokano-s.jpg",
+      "alt": "檸檬をかじる彼女 ARCHIVE の表紙",
+      "ground": "#ffe13a",
+      "ink": "#0b0b0c",
+      "button": "#0b0b0c",
+      "buttonInk": "#ffffff",
+      "url": "https://saltums.github.io/live-archive/artists/lemokano/?from=works",
+      "about": [
+        {
+          "k": "もとにしたもの",
+          "v": "手元の資料と音源、当時のXの投稿とブログ。"
+        },
+        {
+          "k": "できること",
+          "v": "年表、曲、音源、ライブを行き来する。曲を聴く。ライブ映像を見る。"
+        },
+        {
+          "k": "つくり",
+          "v": "1ページで完結するサイト。無料の置き場だけで残せる形にした。"
+        }
+      ]
+    },
+    {
+      "id": "coast",
+      "show": true,
+      "kind": "read",
+      "official": false,
+      "name": "the coast",
+      "meta": "非公式ファンサイト　名古屋のバンド",
+      "line": "出演と曲と対バンの記録。見た目をパソコン通信やガラケーの時代に切り替えて遊べる。",
+      "img": "img/coast.jpg",
+      "thumb": "img/coast-s.jpg",
+      "alt": "コーストくんがいる the coast 非公式ファンサイトの表紙",
+      "ground": "#2c62ad",
+      "ink": "#ffffff",
+      "button": "#ffffff",
+      "buttonInk": "#0b0b0c",
+      "url": "https://claude.ai/artifact/4Hmtqvc49kyKenjKVkeXdo#from-works",
+      "about": [
+        {
+          "k": "もとにしたもの",
+          "v": "バンドの公開ポスト。"
+        },
+        {
+          "k": "できること",
+          "v": "ライブと曲を調べる。サイトの時代を切り替える。マスコットのコーストくんと遊ぶ。"
+        },
+        {
+          "k": "つくり",
+          "v": "ファンが作った非公式のサイト。"
+        }
+      ]
+    }
+  ]
+}

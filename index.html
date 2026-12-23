@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>しゅがの作品集</title>
+<meta name="description" content="なくなったライブハウスを歩ける3Dと、バンドのARCHIVE。">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="しゅがの作品集">
+<meta property="og:description" content="なくなったライブハウスを歩ける3Dと、バンドのARCHIVE。">
+<meta property="og:url" content="https://saltums.github.io/">
+<meta property="og:image" content="https://saltums.github.io/img/apollo-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Cpath d='M4 8h8v6h8v6h8v6' fill='none' stroke='%23e3262e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="works.json" as="fetch" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 1画面で完結。上に選んだ作品、下に作品の絵。色は works.json から */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0b0c}
+body{color:#fff;font:500 16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,p,dl,dd{margin:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#stage{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:var(--ground);color:var(--ink)}
+#pic{position:absolute;inset:0}
+#pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+/* 3Dの中を歩く動画(無音)。読めたら、絵の上にふわっと重なる */
+#pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;opacity:0;transition:opacity .7s}
+#pic video.on{opacity:1}
+#stop{position:absolute;z-index:3;right:40px;bottom:40px;width:44px;height:44px;border:0;border-radius:22px;background:rgba(11,11,12,.7);color:#fff;font-size:0}
+#stop::before{content:"";display:block;width:12px;height:14px;margin:auto;border:solid #fff;border-width:0 4px}
+#stop[aria-pressed=true]::before{width:0;height:0;border:8px solid transparent;border-left:13px solid #fff;border-right:0;transform:translateX(1px)}
+.walk #pic::before,.walk #pic::after{content:"";position:absolute;z-index:1;inset:0}
+.walk #pic::before{background:radial-gradient(ellipse 62% 78% at 0 100%,rgba(11,11,12,.95),rgba(11,11,12,.72) 55%,rgba(11,11,12,0))}
+.walk #pic::after{bottom:auto;height:130px;background:linear-gradient(rgba(11,11,12,.8),rgba(11,11,12,0))}
+.read #pic{inset:76px 11% 44px auto;aspect-ratio:5/7}
+.read #pic img{box-shadow:0 18px 50px rgba(0,0,0,.32)}
+header{position:absolute;z-index:2;inset:0 0 auto;padding:24px 40px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:22px;font-weight:900}
+#meBtn{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:#0b0b0c;color:#fff;font-size:15px;font-weight:700}
+#txt{position:absolute;z-index:2;left:40px;bottom:40px;width:min(620px,46%)}
+h1{font-size:clamp(36px,4.2vw,60px);line-height:1.1;font-weight:900;text-wrap:balance}
+#meta{margin-top:10px;font-size:17px;font-weight:700}
+#line{margin-top:14px;font-size:18px}
+.act{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+#go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 32px;border-radius:27px;background:var(--btn);color:var(--btnInk);font-size:18px;font-weight:900;text-decoration:none}
+#how{min-height:54px;padding:0 24px;border:2px solid;border-radius:27px;background:none;font-weight:700}
+nav{flex:none;padding:20px 40px calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:safe center;gap:24px}
+nav button{padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:14px;line-height:1.3;font-weight:700;white-space:nowrap}
+nav img{display:block;height:104px;width:74px;object-fit:cover;opacity:.72;transition:opacity .2s}
+nav .walk img{width:166px}
+nav button:hover img{opacity:1}
+nav [aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:4px}
+dialog{position:fixed;inset:0 0 0 auto;width:min(520px,100%);height:100%;max-width:none;max-height:none;margin:0;border:0;padding:32px 40px calc(32px + env(safe-area-inset-bottom));background:#fff;color:#0b0b0c;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:16px}
+h2{font-size:28px;line-height:1.25;font-weight:900}
+.x{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:#0b0b0c;color:#fff;font-size:20px;line-height:1}
+dl{margin-top:24px;display:grid;gap:20px}
+dt{font-size:15px;font-weight:900}
+.pb{margin-top:28px;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:#0b0b0c;color:#fff;font-weight:700;text-decoration:none}
+@keyframes come{from{opacity:.2;transform:scale(1.03)}}
+#pic img{animation:come .6s ease-out}
+/* 縦長（スマホ、縦のタブレット） */
+@media(max-aspect-ratio:6/5){
+  #stage{display:flex;flex-direction:column;background:#0b0b0c;color:#fff}
+  header{position:static;flex:none;padding:calc(10px + env(safe-area-inset-top)) 20px 10px}
+  header b{font-size:20px}
+  #meBtn{padding:0 18px;border:2px solid #fff;font-size:14px}
+  #pic,.read #pic{position:relative;inset:auto;flex:1 1 0;min-height:0;aspect-ratio:auto;background:var(--ground);display:flex;justify-content:center}
+  .walk #pic::before,.walk #pic::after{content:none}
+  .walk #pic img,#pic video{position:absolute;inset:0;object-position:49% 30%}
+  #stop{right:12px;bottom:12px}
+  .read #pic{padding:20px 0}
+  .read #pic img{width:auto;aspect-ratio:5/7;box-shadow:0 12px 34px rgba(0,0,0,.32)}
+  #txt{position:static;flex:none;width:auto;padding:16px 20px 0}
+  h1{font-size:min(34px,8.6vw);line-height:1.15}
+  #meta{margin-top:6px;font-size:14px;line-height:1.5}
+  #line{margin-top:6px;font-size:15px;line-height:1.6;min-height:4.8em}
+  .act{margin-top:12px;gap:10px;flex-wrap:nowrap}
+  #go{flex:1;min-height:50px;padding:0 12px;font-size:17px}
+  .read #go{background:#fff;color:#0b0b0c}
+  #how{min-height:50px;padding:0 16px;font-size:15px;white-space:nowrap}
+  nav{padding:18px 20px calc(20px + env(safe-area-inset-bottom));justify-content:space-between;gap:6px}
+  nav span{display:none}
+  nav img{height:62px;width:min(44px,11.4vw)}
+  nav .walk img{width:min(82px,21vw)}
+  nav [aria-pressed=true] img{outline-offset:3px}
+  dialog{width:100%;padding:calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+  h2{font-size:24px}
+}
+/* 高さが足りないとき（横向きのスマホ、低い窓） */
+@media(max-height:640px) and (min-aspect-ratio:6/5){
+  header{padding:12px 24px}
+  #stop{right:24px;bottom:16px}
+  .read #pic{inset:16px 20% 16px auto}
+  .read #txt{width:min(560px,45%)}
+  #txt{left:24px;bottom:16px;width:min(560px,56%)}
+  h1{font-size:30px}#meta{margin-top:4px;font-size:14px}#line{margin-top:4px;font-size:14px;line-height:1.55}
+  .act{margin-top:10px}#go,#how{min-height:44px;font-size:15px;padding:0 20px}
+  nav{padding:12px 24px calc(12px + env(safe-area-inset-bottom));gap:16px}
+  nav span{display:none}nav img{height:52px;width:44px}nav .walk img{width:83px}
+}
+@media(max-height:620px) and (max-aspect-ratio:6/5){#line{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="stage">
+<header><b id="me"></b><button id="meBtn" type="button" hidden>作った人</button></header>
+<div id="pic"></div>
+<div id="txt" aria-live="polite"><h1 id="name">しゅがの作品集</h1><p id="meta"></p><p id="line">読み込んでいます</p><div class="act" hidden><a id="go"></a><button id="how" type="button">どう作ったか</button></div></div>
+</section>
+<nav aria-label="作品"></nav>
+</main>
+<dialog aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button class="x" type="button" aria-label="閉じる">×</button></div><dl></dl><a class="pb" id="xl" target="_blank" rel="noopener"></a><button class="pb" id="cp" type="button">この作品のリンクをコピー</button></dialog>
+<noscript><style>main{display:none}</style><p style="padding:20px">このページを見るには JavaScript を有効にしてください。</p></noscript>
+<script>
+const $ = s => document.querySelector(s), dlg = $("dialog");
+let works = [], me = {}, at = -1;
+
+function show(i, keep) {
+  if (i === at) return;
+  at = i;
+  const w = works[i], st = $("#stage"), im = new Image();
+  st.className = w.kind;
+  for (const [k, v] of [["ground", w.ground], ["ink", w.ink], ["btn", w.button], ["btnInk", w.buttonInk]]) st.style.setProperty("--" + k, v);
+  im.src = w.img; im.alt = w.alt;
+  $("#pic").replaceChildren(im);
+  if (w.video && !still()) walkIn(w);
+  $("#name").textContent = w.name; $("#meta").textContent = w.meta; $("#line").textContent = w.line;
+  $("#go").textContent = w.kind === "walk" ? "階段を降りる" : "ひらく"; $("#go").href = w.url;
+  document.querySelectorAll("nav button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+  if (!keep) history.replaceState(null, "", "#" + w.id);
+}
+
+// 動きを減らす設定・通信を節約する設定の人には、絵のまま見せる
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator.connection && navigator.connection.saveData);
+let paused = false;
+function walkIn(w) {
+  const v = document.createElement("video"), b = document.createElement("button");
+  v.muted = v.loop = v.playsInline = true; v.setAttribute("aria-hidden", "true"); v.src = w.video;
+  b.id = "stop"; b.type = "button";
+  const label = () => { b.setAttribute("aria-pressed", paused); b.setAttribute("aria-label", paused ? "動画を再生" : "動画を止める"); };
+  label();
+  b.onclick = () => { paused = !paused; label(); paused ? v.pause() : v.play().catch(() => {}); };
+  v.onplaying = () => { v.classList.add("on"); if (!b.isConnected && v.isConnected) $("#pic").append(b); };
+  $("#pic").append(v);
+  if (paused) { v.oncanplay = () => { v.classList.add("on"); if (!b.isConnected && v.isConnected) $("#pic").append(b); }; v.preload = "auto"; }
+  else v.play().catch(() => {});   // 自動再生できない端末では、絵のまま
+}
+
+function open(title, rows, mine) {
+  $("#dt").textContent = title;
+  dlg.querySelector("dl").replaceChildren(...rows.map(r => {
+    const d = document.createElement("div"), k = document.createElement("dt"), v = document.createElement("dd");
+    k.textContent = r.k; v.textContent = r.v; d.append(k, v); return d;
+  }));
+  $("#xl").hidden = !mine; $("#cp").hidden = mine; $("#cp").textContent = "この作品のリンクをコピー";
+  dlg.showModal(); dlg.scrollTop = 0;
+}
+
+const fromHash = () => works.findIndex(w => "#" + w.id === location.hash);
+
+fetch("works.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  works = d.works.filter(w => w.show); me = d.me;
+  $("#me").textContent = me.name; $("#xl").textContent = "X " + me.xName; $("#xl").href = me.x;
+  $("#meBtn").hidden = false; $(".act").hidden = false;
+  $("nav").append(...works.map((w, i) => {
+    const b = document.createElement("button"), im = new Image(), s = document.createElement("span");
+    b.type = "button"; b.className = w.kind; b.setAttribute("aria-label", w.name + (w.kind === "walk" ? "（歩ける3D）" : ""));
+    im.src = w.thumb; im.alt = ""; s.textContent = w.name; b.append(im, s); b.onclick = () => show(i); return b;
+  }));
+  show(Math.max(0, fromHash()), true);
+}).catch(() => { $("#line").textContent = "作品を読み込めませんでした。通信を確かめて、開き直してください。"; });
+
+$("#meBtn").onclick = () => open("作った人", me.about, true);
+$("#how").onclick = () => open(works[at].name, works[at].about, false);
+$(".x").onclick = () => dlg.close();
+dlg.onclick = e => { if (e.target === dlg && e.clientX < dlg.getBoundingClientRect().left) dlg.close(); };
+$("#cp").onclick = () => {
+  const u = new URL("w/" + works[at].id + "/", location.origin + location.pathname).href;
+  navigator.clipboard.writeText(u).then(() => { $("#cp").textContent = "コピーしました"; }, () => { $("#cp").textContent = u; });
+};
+addEventListener("hashchange", () => { const i = fromHash(); if (i >= 0) show(i, true); });
+addEventListener("keydown", e => {
+  if (dlg.open || !works.length || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+  show((at + (e.key === "ArrowRight" ? 1 : works.length - 1)) % works.length);
+});
+</script>
+</body>
+</html>
