@@ -40,7 +40,8 @@ main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-left:
 .walk #pic::before{background:radial-gradient(ellipse 62% 78% at 0 100%,rgba(11,11,12,.95),rgba(11,11,12,.72) 55%,rgba(11,11,12,0))}
 .walk #pic::after{bottom:auto;height:130px;background:linear-gradient(rgba(11,11,12,.8),rgba(11,11,12,0))}
 /* バンドの写真: 顔に文字がかからないよう、下に寄せて、下だけ暗くする */
-.photo #pic img{object-position:30% 100%}
+.photo #pic img{object-position:30% 80%}
+@media(min-aspect-ratio:2/1) and (min-height:641px){.photo #name{font-size:44px}}   /* 横に広い窓で、題が顔にかからないように */
 .photo #pic::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(to top,rgba(11,11,12,.94),rgba(11,11,12,.72) 34%,rgba(11,11,12,0) 64%)}
 .photo #pic::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:110px;background:linear-gradient(rgba(11,11,12,.6),rgba(11,11,12,0))}
 .read #pic{inset:76px 11% 44px auto;aspect-ratio:5/7}
