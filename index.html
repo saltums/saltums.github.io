@@ -39,11 +39,9 @@ main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-left:
 .walk #pic::before,.walk #pic::after{content:"";position:absolute;z-index:1;inset:0}
 .walk #pic::before{background:radial-gradient(ellipse 62% 78% at 0 100%,rgba(11,11,12,.95),rgba(11,11,12,.72) 55%,rgba(11,11,12,0))}
 .walk #pic::after{bottom:auto;height:130px;background:linear-gradient(rgba(11,11,12,.8),rgba(11,11,12,0))}
-/* バンドの写真: 顔に文字がかからないよう、下に寄せて、下だけ暗くする */
-.photo #pic img{object-position:30% 80%}
-@media(min-aspect-ratio:2/1) and (min-height:641px){.photo #name{font-size:44px}}   /* 横に広い窓で、題が顔にかからないように */
-.photo #pic::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(to top,rgba(11,11,12,.94),rgba(11,11,12,.72) 34%,rgba(11,11,12,0) 64%)}
-.photo #pic::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:110px;background:linear-gradient(rgba(11,11,12,.6),rgba(11,11,12,0))}
+/* ロゴ: 地の色にそのまま置く。切らない */
+.logo #pic{inset:64px 9% 40px auto;width:40%}
+.logo #pic img{object-fit:contain;object-position:50% 50%}
 .read #pic{inset:76px 11% 44px auto;aspect-ratio:5/7}
 .read #pic img{box-shadow:0 18px 50px rgba(0,0,0,.32)}
 header{position:absolute;z-index:2;inset:0 0 auto;padding:24px 40px;display:flex;justify-content:space-between;align-items:center}
@@ -57,7 +55,7 @@ h1{font-size:clamp(36px,4.2vw,60px);line-height:1.1;font-weight:900;text-wrap:ba
 nav{flex:none;padding:20px 40px calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:safe center;gap:24px}
 nav button{padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:14px;line-height:1.3;font-weight:700;white-space:nowrap}
 nav img{display:block;height:104px;width:74px;object-fit:cover;opacity:.72;transition:opacity .2s}
-nav :is(.walk,.photo) img{width:166px}
+nav :is(.walk,.logo) img{width:166px}
 nav button:hover img{opacity:1}
 nav [aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:4px}
 @keyframes come{from{opacity:.2;transform:scale(1.03)}}
@@ -67,10 +65,9 @@ nav [aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:4px}
   #stage{display:flex;flex-direction:column;background:#0b0b0c;color:#fff}
   header{position:static;flex:none;padding:calc(10px + env(safe-area-inset-top)) 20px 10px}
   header b{font-size:20px}
-  #pic,.read #pic{position:relative;inset:auto;flex:1 1 0;min-height:0;aspect-ratio:auto;background:var(--ground);display:flex;justify-content:center}
-  :is(.walk,.photo) #pic::before,:is(.walk,.photo) #pic::after{content:none}
-  .photo #pic{flex:0 1 83vw;margin:auto 0}   /* 4人とも入る幅を残す */
-  .photo #pic img{position:absolute;inset:0;object-position:22% 100%}
+  #pic,.read #pic,.logo #pic{position:relative;inset:auto;flex:1 1 0;min-height:0;aspect-ratio:auto;background:var(--ground);display:flex;justify-content:center}
+  .walk #pic::before,.walk #pic::after{content:none}
+  .logo #pic{width:auto;padding:24px}
   .walk #pic img,#pic video{position:absolute;inset:0;object-position:49% 30%}
   #stop{right:12px;bottom:12px}
   .read #pic{padding:20px 0}
@@ -82,10 +79,10 @@ nav [aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:4px}
   .act{margin-top:12px}
   #go{flex:1;min-height:50px;padding:0 12px;font-size:17px}
   .read #go{background:#fff;color:#0b0b0c}
-  nav{padding:18px 20px calc(20px + env(safe-area-inset-bottom));justify-content:space-between;gap:6px}
+  nav{padding:18px 20px calc(20px + env(safe-area-inset-bottom));justify-content:center;gap:14px}
   nav span{display:none}
   nav img{height:62px;width:min(44px,11.4vw)}
-  nav :is(.walk,.photo) img{width:min(82px,21vw)}
+  nav :is(.walk,.logo) img{width:min(100px,27vw)}
   nav [aria-pressed=true] img{outline-offset:3px}
 }
 /* 高さが足りないとき（横向きのスマホ、低い窓） */
@@ -93,12 +90,13 @@ nav [aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:4px}
   header{padding:12px 24px}
   #stop{right:24px;bottom:16px}
   .read #pic{inset:16px 20% 16px auto}
+  .logo #pic{inset:16px 4% 16px auto;width:36%}
   .read #txt{width:min(560px,45%)}
   #txt{left:24px;bottom:16px;width:min(560px,56%)}
   h1{font-size:30px}#meta{margin-top:4px;font-size:14px}#line{margin-top:4px;font-size:14px;line-height:1.55}
   .act{margin-top:10px}#go{min-height:44px;font-size:15px;padding:0 20px}
   nav{padding:12px 24px calc(12px + env(safe-area-inset-bottom));gap:16px}
-  nav span{display:none}nav img{height:52px;width:44px}nav :is(.walk,.photo) img{width:83px}
+  nav span{display:none}nav img{height:52px;width:44px}nav :is(.walk,.logo) img{width:83px}
 }
 @media(max-height:620px) and (max-aspect-ratio:6/5){#line{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
