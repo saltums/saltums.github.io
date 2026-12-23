@@ -13,9 +13,9 @@ def og(w):
     if Image is None:
         return
     im = Image.open(R / w["img"]).convert("RGB")
-    if w["kind"] != "read":
+    if w["kind"] == "walk":
         h = round(im.width * 630 / 1200)
-        y = round((im.height - h) * (.3 if w["kind"] == "walk" else 1))
+        y = round((im.height - h) * .3)
         card = im.crop((0, y, im.width, y + h)).resize((1200, 630), Image.LANCZOS)
     else:
         card = Image.new("RGB", (1200, 630), w["ground"])
@@ -24,7 +24,10 @@ def og(w):
     card.save(out, quality=84)
 
 for w in json.loads((R / "works.json").read_text(encoding="utf-8"))["works"]:
-    if not w["show"]:
+    if not w["show"]:   # 載せない作品: 前に配ったリンクは、名前も絵も出さずにトップへ送る
+        old = R / "w" / w["id"] / "index.html"
+        if old.exists():
+            old.write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>しゅがの作品集</title><script>location.replace("../../")</script><a href="../../">しゅがの作品集</a></html>\n', encoding="utf-8", newline="\n")
         continue
     og(w)
     e = lambda s: html.escape(s, quote=True)
