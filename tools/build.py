@@ -13,9 +13,9 @@ def og(w):
     if Image is None:
         return
     im = Image.open(R / w["img"]).convert("RGB")
-    if w["kind"] == "walk":
+    if w["kind"] != "read":
         h = round(im.width * 630 / 1200)
-        y = round((im.height - h) * .3)
+        y = round((im.height - h) * (.3 if w["kind"] == "walk" else 1))
         card = im.crop((0, y, im.width, y + h)).resize((1200, 630), Image.LANCZOS)
     else:
         card = Image.new("RGB", (1200, 630), w["ground"])
