@@ -1,4 +1,4 @@
-# しゅがの作品集
+# sugarsaltmoonの保存庫
 
 歩ける3Dのライブハウスと、バンドのARCHIVEをまとめた入口。https://saltums.github.io/
 
