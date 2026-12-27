@@ -1,6 +1,6 @@
-# sugarsaltmoonの保存庫
+# salted moons
 
-歩ける3Dのライブハウスと、バンドのARCHIVEをまとめた入口。https://saltums.github.io/
+なくなった場所と終わったバンドを、塩漬けにして残すアーカイブ。https://saltums.github.io/
 
 ## 作品を足す
 
