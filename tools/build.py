@@ -27,7 +27,7 @@ for w in json.loads((R / "works.json").read_text(encoding="utf-8"))["works"]:
     if not w["show"]:   # 載せない作品: 前に配ったリンクは、名前も絵も出さずにトップへ送る
         old = R / "w" / w["id"] / "index.html"
         if old.exists():
-            old.write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>sugarsaltmoonの保存庫</title><script>location.replace("../../")</script><a href="../../">sugarsaltmoonの保存庫</a></html>\n', encoding="utf-8", newline="\n")
+            old.write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>salted moons</title><script>location.replace("../../")</script><a href="../../">salted moons</a></html>\n', encoding="utf-8", newline="\n")
         continue
     og(w)
     e = lambda s: html.escape(s, quote=True)
@@ -39,10 +39,10 @@ for w in json.loads((R / "works.json").read_text(encoding="utf-8"))["works"]:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(w['name'])}｜sugarsaltmoonの保存庫</title>
+<title>{e(w['name'])}｜salted moons</title>
 <meta name="description" content="{e(w['line'].replace(chr(10), '。') + '。')}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="sugarsaltmoonの保存庫">
+<meta property="og:site_name" content="salted moons">
 <meta property="og:title" content="{e(w['name'])}">
 <meta property="og:description" content="{e(w['line'].replace(chr(10), '。') + '。')}">
 <meta property="og:url" content="{url}">
