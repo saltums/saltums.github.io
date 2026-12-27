@@ -40,11 +40,11 @@ for w in json.loads((R / "works.json").read_text(encoding="utf-8"))["works"]:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(w['name'])}｜しゅがの作品集</title>
-<meta name="description" content="{e(w['line'])}">
+<meta name="description" content="{e(w['line'].replace(chr(10), '。') + '。')}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="しゅがの作品集">
 <meta property="og:title" content="{e(w['name'])}">
-<meta property="og:description" content="{e(w['line'])}">
+<meta property="og:description" content="{e(w['line'].replace(chr(10), '。') + '。')}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}img/{w['id']}-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
