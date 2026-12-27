@@ -8,7 +8,7 @@
       "official": true,
       "name": "APOLLO BASE",
       "meta": "歩ける3Dと公演の記録　名古屋・新栄　2000–2022",
-      "line": "閉店したライブハウスを、店内の3Dスキャンの寸法から組み直した。受付の本を押すと、約22年分の公演の記録が開く。",
+      "line": "店内の3Dスキャンの寸法から作成\n受付の本を押すと、約22年分の公演の記録が開く",
       "img": "img/apollo.jpg",
       "video": "img/apollo.mp4",
       "thumb": "img/apollo-s.jpg",
@@ -26,7 +26,7 @@
       "official": true,
       "name": "SiX-DOG",
       "meta": "歩ける3Dと公演の記録　名古屋・新栄　2005–2019",
-      "line": "バンドの写真が並ぶ赤い階段を降りて、楽屋まで歩ける。受付の本を押すと、約13年分の公演の記録が開く。",
+      "line": "当時の店内写真から作成\n受付の本を押すと、約13年分の公演の記録が開く",
       "img": "img/sixdog.jpg",
       "video": "img/sixdog.mp4",
       "thumb": "img/sixdog-s.jpg",
@@ -44,7 +44,7 @@
       "official": true,
       "name": "檸檬をかじる彼女",
       "meta": "バンドの記録　2014–2020",
-      "line": "自分がやっていたバンドの全部。ライブ34本、オリジナル13曲、音源6作、MV2本を、曲を聴きながらたどれる。",
+      "line": "自分がやっていたバンドのすべて\nライブ動画、音源、MVを曲を聴きながらたどれる",
       "img": "img/lemokano.jpg",
       "thumb": "img/lemokano-s.jpg",
       "alt": "檸檬をかじる彼女のロゴ。手書きふうの黒い文字と、黄色いレモンの絵",
@@ -52,7 +52,7 @@
       "ink": "#0b0b0c",
       "button": "#ffe13a",
       "buttonInk": "#0b0b0c",
-      "url": "https://saltums.github.io/live-archive/artists/lemokano/?from=works"
+      "url": "https://saltums.github.io/live-archive/lemokano/?from=works"
     },
     {
       "id": "coast",
