@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>salted moons｜archive</title>
-<meta name="description" content="salted は「塩漬けにした」。なくなったライブハウスを歩ける3Dと公演の記録、終わったバンドの曲とライブを、消えないように残しておくアーカイブ。">
+<title>salted moons</title>
+<meta name="description" content="檸檬をかじる彼女、SiX-DOG、APOLLO BASE の記録">
 <meta name="theme-color" content="#0b0b0c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="salted moons｜archive">
-<meta property="og:description" content="salted は「塩漬けにした」。なくなったライブハウスを歩ける3Dと公演の記録、終わったバンドの曲とライブを、消えないように残しておくアーカイブ。">
+<meta property="og:title" content="salted moons">
+<meta property="og:description" content="檸檬をかじる彼女、SiX-DOG、APOLLO BASE の記録">
 <meta property="og:url" content="https://saltums.github.io/">
-<meta property="og:image" content="https://saltums.github.io/img/apollo-og.jpg">
+<meta property="og:image" content="https://saltums.github.io/img/saltedmoons-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Cpath d='M4 8h8v6h8v6h8v6' fill='none' stroke='%23e3262e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M16 4a12 12 0 0 1 0 24a7 12 0 0 0 0-24z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="img/lemokano-logo.jpg" as="image">
-<link rel="preload" href="works.json?v=11" as="fetch" crossorigin>
+<link rel="preload" href="works.json?v=12" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
@@ -62,8 +62,7 @@ main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-left:
 .read #pic{inset:76px 11% 44px auto;aspect-ratio:5/7}
 .read #pic img{box-shadow:0 18px 50px rgba(0,0,0,.32)}
 header{position:absolute;z-index:2;inset:0 0 auto;padding:24px 40px;display:flex;justify-content:space-between;align-items:center}
-header b{display:block;font-size:22px;line-height:1.3;font-weight:900}
-#about{margin-top:4px;font-size:14px;line-height:1.5;font-weight:700}
+#me{display:block;width:164px;height:auto}
 #txt{position:absolute;z-index:2;left:40px;bottom:40px;width:min(620px,46%)}
 h1{font-size:clamp(36px,4.2vw,60px);line-height:1.1;font-weight:900;text-wrap:balance}
 #meta{margin-top:10px;font-size:17px;font-weight:700}
@@ -83,8 +82,7 @@ nav [aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:4px}
 @media(max-aspect-ratio:6/5){
   #stage{display:flex;flex-direction:column;background:#0b0b0c;color:#fff}
   header{position:static;flex:none;padding:calc(10px + env(safe-area-inset-top)) 20px 10px}
-  header b{font-size:20px}
-  #about{margin-top:2px;font-size:min(12.5px,2.95vw);white-space:nowrap}
+  #me{width:132px}
   #pic,.read #pic,.logo #pic{position:relative;inset:auto;flex:1 1 0;min-height:0;aspect-ratio:auto;background:var(--ground);display:flex;justify-content:center}
   .walk #pic::before,.walk #pic::after{content:none}
   .logo #pic{width:auto;padding:24px}
@@ -110,7 +108,6 @@ nav [aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:4px}
 /* 高さが足りないとき（横向きのスマホ、低い窓） */
 @media(max-height:640px) and (min-aspect-ratio:6/5){
   header{padding:12px 24px}
-  #about{margin-top:0;font-size:12px}
   #stop{right:24px;bottom:16px}
   #cap{right:80px;bottom:16px}
   .read #pic{inset:16px 20% 16px auto}
@@ -130,7 +127,7 @@ nav [aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:4px}
 <main>
 <section id="stage">
 <script>if (!/^#(sixdog|apollo|coast)$/.test(location.hash)) document.getElementById("stage").className = "opening blank";   // 読み込み中から白くして、必ずロゴから始める</script>
-<header><div><b id="me"></b><p id="about"></p></div></header>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -152 1064 154" width="1064" height="154" fill="currentColor" role="img" aria-label="salted moons" id="me"><path d="M60,-88.0H31.0A19.0 19.0 0 0 0 31.0,-50H31.0A19.0 19.0 0 0 1 31.0,-12.0H2" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="butt"/><circle cx="127" cy="-50" r="43.5" fill="none" stroke="currentColor" stroke-width="13"/><path class="lit" data-x="127" data-f="0.24" d="M127,-100A50 50 0 0 1 127,0A26.00 50 0 0 0 127,-100Z"/><path d="M165.0,-100V0" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="butt"/><path d="M199.0,-150V0" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="butt"/><path d="M246,-134V-26.0A14 14 0 0 0 260,-12.0H274M226,-88.0H274" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="butt"/><mask id="moon-e"><rect x="284" y="-110" width="120" height="120" fill="#fff"/><rect x="309" y="-43.5" width="110" height="16" fill="#000"/></mask><g mask="url(#moon-e)"><circle cx="339" cy="-50" r="43.5" fill="none" stroke="currentColor" stroke-width="13"/><path class="lit" data-x="339" data-f="0.42" d="M339,-100A50 50 0 0 1 339,0A8.00 50 0 0 0 339,-100Z"/><rect x="292" y="-56.5" width="94" height="13"/></g><circle cx="449" cy="-50" r="43.5" fill="none" stroke="currentColor" stroke-width="13"/><path class="lit" data-x="449" data-f="0.6" d="M449,-100A50 50 0 0 1 449,0A10.00 50 0 0 1 449,-100Z"/><path d="M487.0,-150V0" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="butt"/><path d="M560.0,0V-88.0H630.0A30 30 0 0 1 660.0,-58.0V0M610.0,-88.0V0" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="butt"/><circle cx="737" cy="-50" r="43.5" fill="none" stroke="currentColor" stroke-width="13"/><path class="lit" data-x="737" data-f="0.8" d="M737,-100A50 50 0 0 1 737,0A30.00 50 0 0 1 737,-100Z"/><circle cx="847" cy="-50" r="43.5" fill="none" stroke="currentColor" stroke-width="13"/><path class="lit" data-x="847" data-f="1" d="M847,-100A50 50 0 0 1 847,0A50.00 50 0 0 1 847,-100Z"/><path d="M919.0,0V-88.0H941.0A30 30 0 0 1 971.0,-58.0V0" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="butt"/><path d="M1058,-88.0H1029.0A19.0 19.0 0 0 0 1029.0,-50H1029.0A19.0 19.0 0 0 1 1029.0,-12.0H1000" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="butt"/></svg></header>
 <div id="pic"></div>
 <div id="txt" aria-live="polite"><h1 id="name">salted moons</h1><p id="meta"></p><p id="line">読み込んでいます</p><div class="act" hidden><a id="go"></a></div></div>
 </section>
@@ -156,7 +153,7 @@ function show(i, keep) {
   for (const [k, v] of [["ground", w.ground], ["ink", w.ink], ["btn", w.button], ["btnInk", w.buttonInk]]) st.style.setProperty("--" + k, v);
   im.src = w.img; im.alt = w.alt;
   $("#pic").replaceChildren(im);
-  if (w.logo) opening(w); else if (w.video && !still()) walkIn(w);
+  if (w.logo) opening(w); else { wax(300); if (w.video && !still()) walkIn(w); }
   $("#name").textContent = w.name; $("#meta").textContent = w.meta; setLine(w.line);
   $("#go").textContent = w.act || (w.kind === "walk" ? "階段を降りる" : "ひらく"); $("#go").href = w.url;
   document.querySelectorAll("nav button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
@@ -166,6 +163,25 @@ function show(i, keep) {
 // 動きを減らす設定・通信を節約する設定の人には、絵のまま見せる
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator.connection && navigator.connection.saveData);
 let paused = false;
+
+// ロゴ: a e d o o の丸が月。最初に開いたとき一度だけ、左から順に満ちる
+const moons = [...document.querySelectorAll("#me .lit")];
+const phase = (p, f) => p.setAttribute("d", `M${p.dataset.x},-100A50 50 0 0 1 ${p.dataset.x},0A${50 * Math.abs(1 - 2 * f)} 50 0 0 ${f < .5 ? 0 : 1} ${p.dataset.x},-100Z`);
+let waxed = still(), waxT;
+if (!waxed) moons.forEach(p => phase(p, 0));
+function wax(delay) {
+  if (waxed) return;
+  clearTimeout(waxT);
+  waxT = setTimeout(() => {
+    waxed = true;
+    const t0 = performance.now(), step = t => {
+      let more = false;
+      moons.forEach((p, i) => { const q = Math.min(1, Math.max(0, (t - t0 - i * 170) / 900)); if (q < 1) more = true; phase(p, p.dataset.f * (1 - (1 - q) ** 3)); });
+      if (more) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, delay);
+}
 const film = () => { const v = document.createElement("video"); v.muted = v.playsInline = true; v.setAttribute("aria-hidden", "true"); return v; };
 // 右下の「止める」ボタン。toggle は、止めた・動かしたときにすること
 function stopper(toggle) {
@@ -227,24 +243,24 @@ function opening(w) {
   st.classList.add("opening");
   Promise.race([g.decode(), new Promise((_, no) => setTimeout(no, 10000))]).then(() => { if (!o.isConnected) return;
     if (calm) { o.className = "cut"; setTimeout(end, 2200); return; }
-    o.className = "run"; shuffleFilms(w, 1700); setTimeout(end, 3700); })
-    .catch(() => { if (o.isConnected) { end(); if (!calm) shuffleFilms(w, 0); } });
+    o.className = "run"; wax(3000); shuffleFilms(w, 1700); setTimeout(end, 3700); })
+    .catch(() => { if (o.isConnected) { end(); wax(300); if (!calm) shuffleFilms(w, 0); } });
 }
 // ブラウザの「戻る」で帰ってきたときも、ロゴから
 addEventListener("pageshow", e => { if (e.persisted && works[at] && works[at].logo) { const i = at; at = -1; show(i, true); } });
 
 const fromHash = () => works.findIndex(w => "#" + w.id === location.hash);
 
-fetch("works.json?v=11").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+fetch("works.json?v=12").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
   works = d.works.filter(w => w.show);
-  $("#me").textContent = d.name; $("#about").textContent = d.about; $(".act").hidden = false;
+  $(".act").hidden = false;
   $("nav").append(...works.map((w, i) => {
     const b = document.createElement("button"), im = new Image(), s = document.createElement("span");
     b.type = "button"; b.className = w.kind; b.setAttribute("aria-label", w.name + (w.kind === "walk" && !w.act ? "（歩ける3D）" : ""));
     im.src = w.thumb + "?v=9"; im.alt = ""; s.textContent = w.name; b.append(im, s); b.onclick = () => show(i); return b;
   }));
   show(Math.max(0, fromHash()), true);
-}).catch(() => { $("#stage").className = ""; $("#line").textContent = "作品を読み込めませんでした。通信を確かめて、開き直してください。"; });
+}).catch(() => { wax(0); $("#stage").className = ""; $("#line").textContent = "作品を読み込めませんでした。通信を確かめて、開き直してください。"; });
 
 addEventListener("hashchange", () => { const i = fromHash(); if (i >= 0) show(i, true); });
 addEventListener("keydown", e => {

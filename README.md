@@ -1,6 +1,6 @@
 # salted moons
 
-なくなった場所と終わったバンドを、塩漬けにして残すアーカイブ。https://saltums.github.io/
+檸檬をかじる彼女、SiX-DOG、APOLLO BASE の記録。https://saltums.github.io/
 
 ## 作品を足す
 
