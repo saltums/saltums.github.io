@@ -13,7 +13,8 @@
 <meta property="og:image" content="https://saltums.github.io/img/apollo-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Cpath d='M4 8h8v6h8v6h8v6' fill='none' stroke='%23e3262e' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="preload" href="works.json?v=10" as="fetch" crossorigin>
+<link rel="preload" href="img/lemokano-logo.jpg" as="image">
+<link rel="preload" href="works.json?v=11" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
@@ -33,7 +34,7 @@ main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-left:
 /* 3Dの中を歩く動画(無音)。読めたら、絵の上にふわっと重なる */
 #pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;opacity:0;transition:opacity .7s}
 #pic video.on{opacity:1}
-/* はじめの一度だけ: 白い画面にロゴがふわっと出て、映像に変わる */
+/* レモカノを開くたび: 白い画面にロゴがふわっと出て、映像に変わる */
 #intro{position:absolute;inset:0;z-index:4;pointer-events:none}
 #intro::before{content:"";position:absolute;inset:0;background:#fff}
 #pic #intro img{position:absolute;inset:0;margin:auto;width:auto;height:min(66%,460px);object-fit:contain;opacity:0;animation:none}
@@ -41,6 +42,8 @@ main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-left:
 #pic #intro.run img{animation:logo 1.3s ease-out both}
 @keyframes gone{to{opacity:0}}
 @keyframes logo{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
+.blank #pic{background:#fff}
+#intro.cut img{opacity:1!important}
 #txt,header{transition:opacity .8s}
 .opening #txt,.opening header{opacity:0}
 .opening:has(.run) #txt,.opening:has(.run) header{animation:back .9s 2.7s ease-out both}
@@ -126,6 +129,7 @@ nav [aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:4px}
 <body>
 <main>
 <section id="stage">
+<script>if (!/^#(sixdog|apollo|coast)$/.test(location.hash)) document.getElementById("stage").className = "opening blank";   // 読み込み中から白くして、必ずロゴから始める</script>
 <header><div><b id="me"></b><p id="about"></p></div></header>
 <div id="pic"></div>
 <div id="txt" aria-live="polite"><h1 id="name">salted moons</h1><p id="meta"></p><p id="line">読み込んでいます</p><div class="act" hidden><a id="go"></a></div></div>
@@ -152,7 +156,7 @@ function show(i, keep) {
   for (const [k, v] of [["ground", w.ground], ["ink", w.ink], ["btn", w.button], ["btnInk", w.buttonInk]]) st.style.setProperty("--" + k, v);
   im.src = w.img; im.alt = w.alt;
   $("#pic").replaceChildren(im);
-  if (!still()) { if (w.clips) w.seen ? shuffleFilms(w, 0) : opening(w); else if (w.video) walkIn(w); }
+  if (w.logo) opening(w); else if (w.video && !still()) walkIn(w);
   $("#name").textContent = w.name; $("#meta").textContent = w.meta; setLine(w.line);
   $("#go").textContent = w.act || (w.kind === "walk" ? "階段を降りる" : "ひらく"); $("#go").href = w.url;
   document.querySelectorAll("nav button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
@@ -215,19 +219,23 @@ function shuffleFilms(w, delay) {
   else setTimeout(() => { if (alive() && !paused) vs[0].play().then(() => show1(vs[0])).catch(() => {}); }, delay);
 }
 
-// はじめの一度だけ、ロゴから始める。ロゴが読めなければ、そのまま映像を見せる
+// レモカノを開くたびに、ロゴから始める。動きを減らす設定の人には、ロゴを見せてから写真に切り替える。ロゴが読めないときだけ、そのまま映像を見せる
 function opening(w) {
-  const pic = $("#pic"), st = $("#stage"), o = document.createElement("div"), g = new Image();
-  w.seen = true; o.id = "intro"; g.alt = ""; g.src = w.logo; o.append(g); pic.append(o);
+  const pic = $("#pic"), st = $("#stage"), o = document.createElement("div"), g = new Image(), calm = still();
+  o.id = "intro"; g.alt = ""; g.src = w.logo; o.append(g); pic.append(o);
   const end = () => { if (o.isConnected) st.classList.remove("opening"); o.remove(); };
   st.classList.add("opening");
-  Promise.race([g.decode(), new Promise((_, no) => setTimeout(no, 2500))]).then(() => { if (!o.isConnected) return; o.className = "run"; shuffleFilms(w, 1700); setTimeout(end, 3700); })
-    .catch(() => { if (o.isConnected) { end(); shuffleFilms(w, 0); } });
+  Promise.race([g.decode(), new Promise((_, no) => setTimeout(no, 10000))]).then(() => { if (!o.isConnected) return;
+    if (calm) { o.className = "cut"; setTimeout(end, 2200); return; }
+    o.className = "run"; shuffleFilms(w, 1700); setTimeout(end, 3700); })
+    .catch(() => { if (o.isConnected) { end(); if (!calm) shuffleFilms(w, 0); } });
 }
+// ブラウザの「戻る」で帰ってきたときも、ロゴから
+addEventListener("pageshow", e => { if (e.persisted && works[at] && works[at].logo) { const i = at; at = -1; show(i, true); } });
 
 const fromHash = () => works.findIndex(w => "#" + w.id === location.hash);
 
-fetch("works.json?v=10").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+fetch("works.json?v=11").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
   works = d.works.filter(w => w.show);
   $("#me").textContent = d.name; $("#about").textContent = d.about; $(".act").hidden = false;
   $("nav").append(...works.map((w, i) => {
@@ -236,7 +244,7 @@ fetch("works.json?v=10").then(r => { if (!r.ok) throw 0; return r.json(); }).the
     im.src = w.thumb + "?v=9"; im.alt = ""; s.textContent = w.name; b.append(im, s); b.onclick = () => show(i); return b;
   }));
   show(Math.max(0, fromHash()), true);
-}).catch(() => { $("#line").textContent = "作品を読み込めませんでした。通信を確かめて、開き直してください。"; });
+}).catch(() => { $("#stage").className = ""; $("#line").textContent = "作品を読み込めませんでした。通信を確かめて、開き直してください。"; });
 
 addEventListener("hashchange", () => { const i = fromHash(); if (i >= 0) show(i, true); });
 addEventListener("keydown", e => {
