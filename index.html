@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://saltums.github.io/img/apollo-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Cpath d='M4 8h8v6h8v6h8v6' fill='none' stroke='%23e3262e' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="preload" href="works.json?v=9" as="fetch" crossorigin>
+<link rel="preload" href="works.json?v=10" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
@@ -33,14 +33,14 @@ main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-left:
 /* 3Dの中を歩く動画(無音)。読めたら、絵の上にふわっと重なる */
 #pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;opacity:0;transition:opacity .7s}
 #pic video.on{opacity:1}
-/* はじめの一度だけ: 黒い画面にロゴがふわっと出て、映像に変わる */
+/* はじめの一度だけ: 白い画面にロゴがふわっと出て、映像に変わる */
 #intro{position:absolute;inset:0;z-index:4;pointer-events:none}
-#intro::before{content:"";position:absolute;inset:0;background:#0b0b0c}
-#pic #intro img{position:absolute;inset:0;margin:auto;width:auto;height:min(54%,400px);object-fit:contain;opacity:0;animation:none}
-#intro.run::before{animation:gone 1.2s 2.1s ease-in-out both}
-#pic #intro.run img{animation:logo 3.4s ease-in-out both}
+#intro::before{content:"";position:absolute;inset:0;background:#fff}
+#pic #intro img{position:absolute;inset:0;margin:auto;width:auto;height:min(66%,460px);object-fit:contain;opacity:0;animation:none}
+#intro.run{animation:gone 1.2s 2.2s ease-in-out both}
+#pic #intro.run img{animation:logo 1.3s ease-out both}
 @keyframes gone{to{opacity:0}}
-@keyframes logo{0%{opacity:0;transform:scale(.965)}38%,70%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.02)}}
+@keyframes logo{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
 #txt,header{transition:opacity .8s}
 .opening #txt,.opening header{opacity:0}
 .opening:has(.run) #txt,.opening:has(.run) header{animation:back .9s 2.7s ease-out both}
@@ -227,7 +227,7 @@ function opening(w) {
 
 const fromHash = () => works.findIndex(w => "#" + w.id === location.hash);
 
-fetch("works.json?v=9").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+fetch("works.json?v=10").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
   works = d.works.filter(w => w.show);
   $("#me").textContent = d.name; $("#about").textContent = d.about; $(".act").hidden = false;
   $("nav").append(...works.map((w, i) => {
