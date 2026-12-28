@@ -197,7 +197,11 @@ function shuffleFilms(w, delay) {
     const a = vs[k], n = vs[1 - k];
     if (busy || paused || !alive() || n.readyState < 3) return;
     busy = true; k = 1 - k; a.style.zIndex = 0; n.style.zIndex = 1;
-    n.play().then(() => { show1(n); setTimeout(() => { a.classList.remove("on"); a.pause(); load(a, pick()); busy = false; }, 800); }).catch(() => { k = 1 - k; busy = false; });
+    n.play().then(() => {
+      const done = () => { clearTimeout(tm); n.ontransitionend = null; if (!busy) return; a.style.transition = "none"; a.classList.remove("on"); a.pause(); a.offsetWidth; a.style.transition = ""; load(a, pick()); busy = false; };
+      const tm = setTimeout(done, 3500); n.ontransitionend = done;   // 次の場面が完全に出てから、前の場面を消す
+      show1(n);
+    }).catch(() => { k = 1 - k; busy = false; });
   };
   vs.forEach(v => {
     v.ontimeupdate = () => { if (v === vs[k] && v.duration - v.currentTime < .9) next(); };
