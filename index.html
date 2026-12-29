@@ -44,9 +44,11 @@ main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-left:
 @keyframes logo{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
 .blank #pic{background:#fff}
 #intro.cut img{opacity:1!important}
-#txt,header{transition:opacity .8s}
-.opening #txt,.opening header{opacity:0}
-.opening:has(.run) #txt,.opening:has(.run) header{animation:back .9s 2.7s ease-out both}
+/* 「ひらく」は最初から出す。白い画面で読めない白い文字だけ、映像と一緒に出す */
+header,#name,#meta,#line{transition:opacity .8s}
+.opening #txt{z-index:5}
+.blank #txt,.opening :is(header,#name,#meta,#line){opacity:0}
+.opening:has(.run) :is(header,#name,#meta,#line){animation:back .9s 2.7s ease-out both}
 @keyframes back{from{opacity:0}to{opacity:1}}
 /* 流れている場面の日付と会場 */
 #cap{position:absolute;z-index:2;right:100px;bottom:40px;line-height:44px;font-size:14px;font-weight:700;color:#fff;text-shadow:0 0 6px #000,0 1px 3px #000;white-space:nowrap}
@@ -90,7 +92,7 @@ nav [aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:4px}
   .walk #pic img,#pic video{position:absolute;inset:0;object-position:49% 30%}
   #stop{right:12px;bottom:12px}
   #cap{right:auto;left:20px;bottom:12px;font-size:12.5px}
-  .opening header{opacity:1!important;animation:none!important}
+  .opening :is(header,#name,#meta,#line){opacity:1!important;animation:none!important}
   .read #pic{padding:20px 0}
   .read #pic img{width:auto;aspect-ratio:5/7;box-shadow:0 12px 34px rgba(0,0,0,.32)}
   #txt{position:static;flex:none;width:auto;padding:16px 20px 0}
