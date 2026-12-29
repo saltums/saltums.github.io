@@ -37,19 +37,19 @@ main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-left:
 /* レモカノを開くたび: 白い画面にロゴがふわっと出て、映像に変わる */
 #intro{position:absolute;inset:0;z-index:4;pointer-events:none}
 #intro::before{content:"";position:absolute;inset:0;background:#fff}
-#pic #intro img{position:absolute;inset:0;margin:auto;width:auto;height:min(66%,460px);object-fit:contain;opacity:0;animation:none}
+#pic #intro img{position:absolute;inset:0 0 0 40%;margin:auto;width:auto;height:min(66%,460px);object-fit:contain;opacity:0;animation:none}
 #intro.run{animation:gone 1.2s 2.2s ease-in-out both}
 #pic #intro.run img{animation:logo 1.3s ease-out both}
 @keyframes gone{to{opacity:0}}
 @keyframes logo{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
 .blank #pic{background:#fff}
 #intro.cut img{opacity:1!important}
-/* 「ひらく」は最初から出す。白い画面で読めない白い文字だけ、映像と一緒に出す */
-header,#name,#meta,#line{transition:opacity .8s}
-.opening #txt{z-index:5}
-.blank #txt,.opening :is(header,#name,#meta,#line){opacity:0}
-.opening:has(.run) :is(header,#name,#meta,#line){animation:back .9s 2.7s ease-out both}
-@keyframes back{from{opacity:0}to{opacity:1}}
+/* 名前・説明・ボタンは最初から出す。白い画面の間は黒い文字、映像に変わるのに合わせて白へ */
+header,#txt{transition:color .6s}
+.opening header,.opening #txt{z-index:5;color:#111}
+.blank #txt{opacity:0}
+.opening:has(.run) header,.opening:has(.run) #txt{animation:ink .14s 2.8s linear both}
+@keyframes ink{from{color:#111}to{color:#fff}}
 /* 流れている場面の日付と会場 */
 #cap{position:absolute;z-index:2;right:100px;bottom:40px;line-height:44px;font-size:14px;font-weight:700;color:#fff;text-shadow:0 0 6px #000,0 1px 3px #000;white-space:nowrap}
 #stop{position:absolute;z-index:3;right:40px;bottom:40px;width:44px;height:44px;border:0;border-radius:22px;background:rgba(11,11,12,.7);color:#fff;font-size:0}
@@ -92,7 +92,8 @@ nav [aria-pressed=true] img{opacity:1;outline:3px solid #fff;outline-offset:4px}
   .walk #pic img,#pic video{position:absolute;inset:0;object-position:49% 30%}
   #stop{right:12px;bottom:12px}
   #cap{right:auto;left:20px;bottom:12px;font-size:12.5px}
-  .opening :is(header,#name,#meta,#line){opacity:1!important;animation:none!important}
+  .opening header,.opening #txt{color:#fff;animation:none!important}
+  #pic #intro img{left:0}
   .read #pic{padding:20px 0}
   .read #pic img{width:auto;aspect-ratio:5/7;box-shadow:0 12px 34px rgba(0,0,0,.32)}
   #txt{position:static;flex:none;width:auto;padding:16px 20px 0}
@@ -246,7 +247,7 @@ function opening(w) {
   st.classList.add("opening");
   Promise.race([g.decode(), new Promise((_, no) => setTimeout(no, 10000))]).then(() => { if (!o.isConnected) return;
     if (calm) { o.className = "cut"; setTimeout(end, 2200); return; }
-    o.className = "run"; wax(3000); shuffleFilms(w, 1700); setTimeout(end, 3700); })
+    o.className = "run"; wax(300); shuffleFilms(w, 1700); setTimeout(end, 3700); })
     .catch(() => { if (o.isConnected) { end(); wax(300); if (!calm) shuffleFilms(w, 0); } });
 }
 // ブラウザの「戻る」で帰ってきたときも、ロゴから
